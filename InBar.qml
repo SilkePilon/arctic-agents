@@ -12,11 +12,12 @@ BarItem {
     chip: BarChip {
         id: chip
 
-        implicitWidth: face.width
+        implicitWidth: face.natural
 
         TabFace {
             id: face
 
+            width: chip.width
             sessions: root.backend.sessions
             hovered: chip.hovered || chip.open
             accent: chip.accent

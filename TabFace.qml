@@ -16,7 +16,10 @@ Rectangle {
     readonly property int current: sessions.asks ? sessions.waiting : sessions.busy
     readonly property color ink: sessions.asks ? (color.hslLightness > 0.5 ? "#0a0a0a" : "#fafafa") : hovered || shaded ? strong : accentLight
 
-    width: 12 + 6 + figure.implicitWidth + 6 + 13 + 20
+    readonly property int natural: 12 + 6 + figure.implicitWidth + 6 + 13 + 20
+    readonly property bool tight: width < natural
+
+    width: natural
     height: 24
     radius: 12
     color: sessions.asks ? (hovered || shaded ? accentLight : accent) : Qt.alpha(accent, (hovered ? 0.3 : 0.18) + (shaded ? 0.2 : 0))
@@ -27,7 +30,9 @@ Rectangle {
         number = current
 
     Glyph {
-        x: 10
+        id: glyph
+
+        x: root.tight ? Math.round((root.width - 18 - figure.implicitWidth) / 2) : 10
         anchors.verticalCenter: parent.verticalCenter
         color: root.ink
     }
@@ -35,7 +40,7 @@ Rectangle {
     Label {
         id: figure
 
-        x: 28
+        x: glyph.x + 18
         anchors.verticalCenter: parent.verticalCenter
         text: root.number
         color: root.ink
@@ -47,6 +52,7 @@ Rectangle {
     Row {
         x: figure.x + figure.implicitWidth + 6
         anchors.verticalCenter: parent.verticalCenter
+        visible: !root.tight
         spacing: 2
 
         Repeater {
