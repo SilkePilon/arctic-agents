@@ -2,9 +2,9 @@
   "schema": 1,
   "id": "silkepilon.agents",
   "name": "Agents",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "api": "1.0",
-  "description": "Your coding agents beside the notch and on the desktop: who works, who needs you, and what is left of your plans.",
+  "description": "Your coding agents in the bar and on the desktop: who works, who needs you, and what is left of your plans.",
   "license": "MIT",
   "author": "Silke",
   "homepage": "https://github.com/SilkePilon/arctic-agents",
@@ -15,7 +15,7 @@
     "cover": "assets/cover.png",
     "features": [
       "Claude Code, Codex, Antigravity, Gemini CLI and OpenCode",
-      "A tab beside the notch while an agent works or needs you",
+      "A chip in the bar while an agent works or needs you",
       "Desktop cards for sessions and plan limits",
       "A message when an agent is done or asks you something",
       "Click a session to go to its window"

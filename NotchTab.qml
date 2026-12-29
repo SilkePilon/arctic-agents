@@ -36,7 +36,7 @@ Scope {
         id: strip
 
         screen: root.modelData
-        visible: root.prefs.tab && root.sessions.active > 0
+        visible: root.prefs.tab && !root.backend.barred && root.sessions.active > 0
         color: "transparent"
         anchors.top: true
         anchors.left: true

@@ -4,11 +4,11 @@
 
 A plugin for [Arctic](https://github.com/Dither-shell/Arctic-shell) that shows your coding agents: who works, who needs you, and what is left of your plans.
 
-![The panel beside the notch, and the desktop cards](assets/screenshot.png)
+![The chip in the bar with its panel, and the desktop cards](assets/screenshot.png)
 
 It finds Claude Code, Codex, Antigravity, Gemini CLI and OpenCode.
 
-- A tab sits beside the notch while an agent works or needs you. Click it for all sessions.
+- A chip sits in the bar, next to Wi-Fi, while an agent works or needs you. Click it for all sessions.
 - A desktop card lists the sessions. There is a compact size, and a second card for plan limits. Drag them where you want.
 - A message comes up when an agent is done or asks you something, unless its window is in front.
 - Click a session to go to its window. This needs Hyprland.
@@ -26,9 +26,9 @@ arctic plugins reload silkepilon.agents
 
 ## Options
 
-Everything is in Settings → Plugins → Agents: the side and distance of the tab, which cards are on the desktop, messages, and motion.
+Everything is in Settings → Plugins → Agents: where the chip is, which cards are on the desktop, messages, and motion.
 
-The tab lies under the bar, so the open notch covers it. If you use the full-width bar, turn on "Over the bar".
+The chip in the bar needs plugin API 1.3. On an older Arctic there is a tab beside the notch instead, and you can pick that on a newer one too. The tab lies under the bar, so the open notch covers it. If you use the full-width bar, turn on "Over the bar".
 
 To open the panel from a keybind, call `agents toggle` over IPC:
 

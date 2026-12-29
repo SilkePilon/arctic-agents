@@ -7,15 +7,19 @@ Rectangle {
     required property var sessions
     property bool hovered: false
     property bool shaded: false
+    property color accent: Arctic.accent
+    property color accentLight: Arctic.accentLight
+    property color strong: Arctic.text
+    property string family: Arctic.font
     property int step: 0
     property int number: 1
     readonly property int current: sessions.asks ? sessions.waiting : sessions.busy
-    readonly property color ink: sessions.asks ? Arctic.canvas : hovered || shaded ? Arctic.text : Arctic.accentLight
+    readonly property color ink: sessions.asks ? (color.hslLightness > 0.5 ? "#0a0a0a" : "#fafafa") : hovered || shaded ? strong : accentLight
 
     width: 12 + 6 + figure.implicitWidth + 6 + 13 + 20
     height: 24
     radius: 12
-    color: sessions.asks ? (hovered || shaded ? Arctic.accentLight : Arctic.accent) : Qt.alpha(Arctic.accent, (hovered ? 0.3 : 0.18) + (shaded ? 0.2 : 0))
+    color: sessions.asks ? (hovered || shaded ? accentLight : accent) : Qt.alpha(accent, (hovered ? 0.3 : 0.18) + (shaded ? 0.2 : 0))
 
     onCurrentChanged: if (current > 0)
         number = current
@@ -35,6 +39,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         text: root.number
         color: root.ink
+        font.family: root.family
         font.pixelSize: 12
         font.weight: Font.DemiBold
     }

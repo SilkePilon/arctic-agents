@@ -8,6 +8,8 @@ ColumnLayout {
 
     required property PluginContext plugin
     readonly property alias prefs: store.values
+    readonly property bool canBar: Qt.createComponent("InBar.qml").status === Component.Ready
+    readonly property bool besideNotch: prefs.tab && (!canBar || prefs.place === "notch")
 
     spacing: 6
 
@@ -17,14 +19,22 @@ ColumnLayout {
     }
 
     SwitchRow {
-        title: "Beside the notch"
-        hint: "A tab while an agent works or needs you. Click it for all sessions."
+        title: "At the top of the screen"
+        hint: "While an agent works or needs you. Click it for all sessions."
         checked: root.prefs.tab
         onToggled: on => root.prefs.tab = on
     }
 
     ChoiceRow {
-        visible: root.prefs.tab
+        visible: root.canBar && root.prefs.tab
+        title: "Where"
+        choices: [{ value: "bar", title: "In the bar" }, { value: "notch", title: "Beside the notch" }]
+        value: root.prefs.place
+        onPicked: value => root.prefs.place = value
+    }
+
+    ChoiceRow {
+        visible: root.besideNotch
         title: "Side"
         choices: [{ value: "left", title: "Left" }, { value: "right", title: "Right" }]
         value: root.prefs.side
@@ -32,7 +42,7 @@ ColumnLayout {
     }
 
     ChoiceRow {
-        visible: root.prefs.tab
+        visible: root.besideNotch
         title: "Distance from the middle"
         choices: [{ value: 130, title: "Near" }, { value: 190, title: "Normal" }, { value: 280, title: "Far" }]
         value: root.prefs.distance
@@ -40,7 +50,7 @@ ColumnLayout {
     }
 
     SwitchRow {
-        visible: root.prefs.tab
+        visible: root.besideNotch
         title: "Over the bar"
         hint: "Turn on if you use the full-width bar. The tab then also covers the edge of the open notch."
         checked: root.prefs.above

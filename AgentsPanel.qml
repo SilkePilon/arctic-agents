@@ -6,6 +6,7 @@ Item {
 
     required property var backend
     property bool showing: false
+    property real corner: 0
     readonly property var sessions: backend.sessions
     readonly property var plans: backend.plans
     readonly property real time: Math.floor(clock.time * 10) / 10
@@ -24,6 +25,7 @@ Item {
         readonly property real cell: 2
         readonly property real time: root.time
         readonly property color ink: Qt.alpha(Arctic.accent, 0.42)
+        readonly property real corner: root.corner
 
         width: parent.width
         height: 108

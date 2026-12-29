@@ -14,6 +14,32 @@ Scope {
     readonly property alias plans: plans
     readonly property var deskScreen: Quickshell.screens.find(s => s.name === prefs.screen) ?? Quickshell.screens[0] ?? null
     property string openScreen: ""
+    property bool panelOpen: false
+    property var barItem: null
+    readonly property bool barred: barItem !== null && prefs.place === "bar"
+    readonly property bool panelShown: openScreen !== "" || panelOpen
+
+    signal closeAsked
+
+    function open(): void {
+        if (panelShown)
+            return;
+        if (barred)
+            barItem.toggle();
+        else
+            openScreen = Hyprland.focusedMonitor?.name ?? Quickshell.screens[0].name;
+    }
+
+    function close(): void {
+        openScreen = "";
+        closeAsked();
+    }
+
+    Component.onCompleted: {
+        const item = Qt.createComponent("InBar.qml");
+        if (item.status === Component.Ready)
+            barItem = item.createObject(root, { backend: root });
+    }
 
     Prefs {
         id: store
@@ -24,7 +50,7 @@ Scope {
         id: sessions
 
         plugin: root.plugin
-        wanted: root.prefs.tab || root.prefs.tell || root.prefs.sessions || root.openScreen !== ""
+        wanted: root.prefs.tab || root.prefs.tell || root.prefs.sessions || root.panelShown
         onStopped: session => {
             plans.ask();
             if (root.prefs.tell && !windowOf(session)?.activated)
@@ -36,7 +62,7 @@ Scope {
         id: plans
 
         plugin: root.plugin
-        wanted: root.prefs.plans || root.openScreen !== ""
+        wanted: root.prefs.plans || root.panelShown
     }
 
     Variants {
@@ -83,13 +109,13 @@ Scope {
         target: "agents"
 
         function toggle(): void {
-            root.openScreen = root.openScreen !== "" ? "" : Hyprland.focusedMonitor?.name ?? Quickshell.screens[0].name;
+            root.panelShown ? root.close() : root.open();
         }
         function open(): void {
-            root.openScreen = Hyprland.focusedMonitor?.name ?? Quickshell.screens[0].name;
+            root.open();
         }
         function close(): void {
-            root.openScreen = "";
+            root.close();
         }
     }
 }

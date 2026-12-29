@@ -13,6 +13,7 @@ layout(std140, binding = 0) uniform buf {
     float cell;
     float time;
     vec4 ink;
+    float corner;
 };
 
 float bayer2(vec2 a) {
@@ -29,5 +30,8 @@ void main() {
     vec2 p = (c + 0.5) * cell / resolution;
     float fold = 0.5 + 0.5 * sin(p.x * 7.0 + p.y * 4.0 + time * 0.5 + 1.4 * sin(p.x * 3.0 - time * 0.3));
     float tone = (0.35 + 0.65 * fold) * smoothstep(0.42, 1.0, p.x) * (1.0 - smoothstep(0.2, 1.0, p.y));
-    fragColor = ink * step(bayer4(c), tone) * qt_Opacity;
+    vec2 px = (c + 0.5) * cell;
+    vec2 cut = vec2(px.x - (resolution.x - corner), corner - px.y);
+    float inside = min(cut.x, cut.y) > 0.0 ? step(length(cut), corner) : 1.0;
+    fragColor = ink * step(bayer4(c), tone) * inside * qt_Opacity;
 }

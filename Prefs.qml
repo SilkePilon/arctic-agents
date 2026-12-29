@@ -9,6 +9,7 @@ PluginStore {
         id: values
 
         property bool tab: true
+        property string place: "bar"
         property string side: "right"
         property int distance: 190
         property bool above: false
